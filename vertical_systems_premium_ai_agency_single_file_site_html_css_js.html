@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =============================================================
+    Premium AI Agency Website — Single File (HTML + CSS + JS)
+    Agency: Vertical Systems (configurable via JS variable AGENCY_NAME)
+    Author: ChatGPT (GPT-5 Thinking)
+    Notes: No external libraries, no external images. All SVG/Canvas.
+  ================================================================ -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vertical Systems — Full‑stack AI Systems for Real‑World Outcomes</title>
+  <meta name="description" content="Vertical Systems builds full‑stack AI systems, voice assistants, chatbots, and workflow automations that deliver measurable, real‑world outcomes." />
+  <!-- Open Graph / Twitter (gradient placeholders) -->
+  <meta property="og:title" content="Vertical Systems — Full‑stack AI Systems" />
+  <meta property="og:description" content="AI systems and automations engineered for outcomes. Book a strategy call." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%23FF3CF3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif' font-size='64' font-weight='700' letter-spacing='1'%3EVertical Systems%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vertical Systems — Full‑stack AI Systems" />
+  <meta name="twitter:description" content="AI systems and automations engineered for outcomes. Book a strategy call." />
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%23FF3CF3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif' font-size='64' font-weight='700' letter-spacing='1'%3EVertical Systems%3C/text%3E%3C/svg%3E" />
+  <!-- Inline SVG favicon (data URL) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%23FF3CF3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='14' width='64' height='64' fill='%230B0D10'/%3E%3Cpath d='M12 46 L28 18 L36 34 L52 18' stroke='url(%23grad)' stroke-width='5' fill='none'/%3E%3C/svg%3E" />
+
+  <style>
+    /* =============================================================
+       DESIGN TOKENS (CSS Variables)
+    ============================================================= */
+    :root{
+      /* Colors */
+      --ink-0:#0b0d10; /* base */
+      --ink-1:#0f1216; /* darker */
+      --ink-2:#141821; /* panel */
+      --fg-1:#e6ecf3; /* primary text */
+      --fg-2:#b7c0cc; /* secondary text */
+      --cyan:#00e5ff; /* electric cyan */
+      --magenta:#ff3cf3; /* neon magenta */
+      --accent: linear-gradient(135deg,var(--cyan),var(--magenta));
+      --glass: rgba(255,255,255,0.06);
+      --glass-brd: rgba(255,255,255,0.16);
+
+      /* Typography */
+      --font: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+      --step--2: clamp(0.72rem, 0.68rem + 0.2vw, 0.84rem);
+      --step--1: clamp(0.84rem, 0.78rem + 0.35vw, 0.98rem);
+      --step-0: clamp(1.00rem, 0.92rem + 0.45vw, 1.12rem);
+      --step-1: clamp(1.15rem, 1.02rem + 0.65vw, 1.35rem);
+      --step-2: clamp(1.35rem, 1.12rem + 1.0vw, 1.62rem);
+      --step-3: clamp(1.62rem, 1.28rem + 1.6vw, 2.00rem);
+      --step-4: clamp(1.95rem, 1.46rem + 2.4vw, 2.60rem);
+      --step-5: clamp(2.35rem, 1.70rem + 3.6vw, 3.35rem);
+      --step-6: clamp(2.85rem, 1.96rem + 4.8vw, 4.25rem);
+
+      /* Spacing scale */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+
+      /* Radii & shadows */
+      --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px;
+      --shadow-1: 0 10px 30px rgba(0,0,0,0.4);
+      --shadow-2: 0 30px 60px rgba(0,0,0,0.5);
+
+      /* Layout */
+      --maxw: 1200px;
+      --grid-gap: 16px; /* 12-col grid */
+
+      /* Motion */
+      --dur-1: 160ms; --dur-2: 280ms; --dur-3: 520ms; --dur-4: 900ms;
+      --e-out: cubic-bezier(.16,1,.3,1);
+      --e-inout: cubic-bezier(.83,0,0.17,1);
+
+      /* Z */
+      --z-header: 50; --z-modal:100; --z-tooltip:120; --z-cursor: 200;
+    }
+
+    [data-theme="darker"]{
+      --ink-0:#090b0e; --ink-1:#070a0c; --ink-2:#0e1218;
+    }
+
+    /* =============================================================
+       Base Styles
+    ============================================================= */
+    html, body { height:100%; }
+    html { scroll-behavior:smooth; background:var(--ink-0); }
+    body {
+      margin:0; color:var(--fg-1); font-family:var(--font); font-size:var(--step-0);
+      line-height:1.55; letter-spacing:0.01em; background:var(--ink-0);
+      overflow-x:hidden;
+    }
+    ::selection{ background:rgba(0,229,255,0.25); }
+
+    .container{ width: min(100% - 2rem, var(--maxw)); margin-inline:auto; }
+
+    /* 12-column grid utility */
+    .grid{ display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: var(--grid-gap); }
+    .card{ background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid var(--glass-brd); backdrop-filter: blur(10px); border-radius:var(--r-lg); box-shadow: var(--shadow-1); }
+    .chip{ padding: .45rem .75rem; border-radius: 999px; border:1px solid var(--glass-brd); background: rgba(255,255,255,0.04); font-size: var(--step--1); color: var(--fg-2); }
+    .accent-text{ background: var(--accent); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .btn{ position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius: 14px; border:1px solid var(--glass-brd); background: rgba(255,255,255,0.06); color:var(--fg-1); text-decoration:none; font-weight:600; transition: transform var(--dur-2) var(--e-out), background var(--dur-2) var(--e-out), border-color var(--dur-2) var(--e-out); overflow:hidden; }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,0.08); }
+    .btn.primary{ background: radial-gradient(120% 120% at 0% 0%, rgba(0,229,255,0.25), rgba(255,60,243,0.18)); border-color: transparent; }
+    .btn .glow{ position:absolute; inset: -40% -20%; background: radial-gradient(200px 200px at var(--mx,50%) var(--my,50%), rgba(0,229,255,0.25), rgba(255,60,243,0.25), transparent 60%); filter: blur(30px); opacity:0; transition: opacity var(--dur-2) var(--e-out); pointer-events:none; }
+    .btn:hover .glow{ opacity:1; }
+
+    .neon-edge{ outline: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 1px rgba(255,255,255,0.06); }
+    .neon-edge:hover{ box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 0 24px rgba(0,229,255,0.28), 0 0 40px rgba(255,60,243,0.18); }
+
+    /* Sticky Header */
+    header.site-header{ position:sticky; top:0; z-index: var(--z-header); backdrop-filter: blur(8px); background: rgba(12,15,18,0.6); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .header-inner{ display:flex; align-items:center; justify-content:space-between; padding: .8rem 0; }
+    .logo{ display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.03em; font-size: var(--step-1); }
+    .logo svg{ flex:0 0 auto; }
+    nav a{ color:var(--fg-2); text-decoration:none; margin: 0 .7rem; font-size: var(--step--1); }
+    nav a:hover, nav a:focus{ color:var(--fg-1); }
+    .header-actions{ display:flex; align-items:center; gap:.6rem; }
+
+    /* Scroll progress bar */
+    .scroll-progress{ position:fixed; inset:0 auto auto 0; height:3px; width:0%; background: var(--accent); z-index: var(--z-header); box-shadow: 0 6px 20px rgba(0,229,255,0.35); }
+
+    /* Hero */
+    .hero{ position:relative; padding: min(14vh, var(--space-20)) 0 var(--space-16); overflow:hidden; }
+    .hero-grid{ align-items:center; }
+    .hero-left{ grid-column: 1 / span 6; }
+    .hero-right{ grid-column: 7 / span 6; min-height: 360px; }
+    .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .6rem; border-radius:999px; border:1px solid var(--glass-brd); background:rgba(255,255,255,0.04); color:var(--fg-2); font-size: var(--step--1); }
+    .hero h1{ font-size: var(--step-6); line-height:1.05; letter-spacing: -0.01em; margin: var(--space-6) 0 var(--space-4); font-weight:900; }
+    .hero p.lede{ color:var(--fg-2); font-size: var(--step-1); margin-bottom: var(--space-8); max-width: 60ch; }
+
+    .trustbar{ margin-top: var(--space-10); opacity:.85; }
+    .trust-logos{ display:flex; gap: var(--space-8); align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .trust-logos .chip{ display:flex; align-items:center; gap:.6rem; }
+
+    /* Canvas background layers */
+    #bgCanvas{ position:fixed; inset:0; z-index:-1; }
+    #heroCanvas{ position:absolute; inset:0; width:100%; height:100%; }
+
+    /* Section base */
+    section{ padding: var(--space-16) 0; position:relative; }
+    section .section-title{ font-size: var(--step-4); letter-spacing:-0.01em; margin-bottom: var(--space-10); }
+    .muted{ color: var(--fg-2); }
+
+    /* Capabilities */
+    .cap-grid .card{ grid-column: span 4; padding: var(--space-8); position:relative; overflow:hidden; transform-style: preserve-3d; transition: transform var(--dur-3) var(--e-inout), box-shadow var(--dur-2) var(--e-out); }
+    .cap-grid .card:hover{ transform: translateY(-4px) rotateX(1deg) rotateY(-1deg); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .cap-icon{ width:40px; height:40px; }
+    .cap-title{ font-weight:800; margin: var(--space-6) 0 var(--space-4); font-size: var(--step-2); }
+    .cap-desc{ color: var(--fg-2); margin-bottom: var(--space-6); }
+    .cap-accordion{ border-top:1px dashed rgba(255,255,255,0.15); padding-top: var(--space-4); display:none; }
+    .cap-accordion.active{ display:block; }
+    .cap-actions{ display:flex; align-items:center; justify-content:space-between; }
+
+    /* Case Studies Carousel */
+    .carousel{ position:relative; overflow:hidden; }
+    .carousel-track{ display:flex; gap: var(--space-8); transition: transform var(--dur-3) var(--e-inout); will-change: transform; }
+    .case-card{ flex:0 0 80%; max-width: 80%; padding: var(--space-8); }
+    .kpi{ display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .6rem; border-radius:999px; border:1px solid var(--glass-brd); }
+    .carousel .nav{ position:absolute; inset: 0 0 0 0; pointer-events:none; }
+    .carousel .btn-nav{ pointer-events:auto; position:absolute; top:50%; transform: translateY(-50%); }
+    .carousel .btn-prev{ left: .25rem; }
+    .carousel .btn-next{ right: .25rem; }
+
+    /* Process timeline */
+    .timeline{ position:relative; }
+    .timeline::before{ content:""; position:absolute; top: 36px; left: 0; right:0; height:2px; background: linear-gradient(90deg, rgba(0,229,255,.4), rgba(255,60,243,.4)); filter: blur(.3px); }
+    .timeline .step{ grid-column: span 2; text-align:center; position:relative; padding-top: var(--space-8); }
+    .timeline .step .icon{ width:40px; height:40px; margin-inline:auto; }
+    .timeline .step .dot{ position:absolute; top: 28px; left: 50%; transform: translateX(-50%); width: 10px; height:10px; border-radius:50%; background: var(--cyan); box-shadow: 0 0 22px rgba(0,229,255,.6); }
+    .timeline .step .detail{ display:none; margin-top: var(--space-4); color: var(--fg-2); }
+    .timeline .step[aria-expanded="true"] .detail{ display:block; }
+
+    /* ROI Modal */
+    .modal-backdrop{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,0.6); z-index: var(--z-modal); }
+    .modal{ width: min(560px, 92vw); }
+    .modal-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-6); }
+    .modal input{ width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid var(--glass-brd); background: rgba(255,255,255,0.04); color: var(--fg-1); }
+    .inputs{ display:grid; gap: var(--space-4); grid-template-columns: 1fr 1fr; }
+    .inputs > div:nth-child(3){ grid-column: span 2; }
+    .result{ font-size: var(--step-2); margin-top: var(--space-6); }
+
+    /* Testimonials */
+    .testi-grid .card{ grid-column: span 4; padding: var(--space-8); position:relative; }
+    .stars{ letter-spacing: .25ch; color: #ffd66b; }
+    .sig{ margin-top: var(--space-4); height: 26px; opacity:.8; }
+
+    /* Pricing */
+    .pricing-grid .card{ grid-column: span 4; padding: var(--space-8); position:relative; }
+    .price{ font-size: var(--step-4); font-weight:900; margin: var(--space-4) 0; }
+    details{ border-top:1px dashed rgba(255,255,255,0.15); padding-top: var(--space-4); margin-top: var(--space-4); }
+    summary{ cursor:pointer; color: var(--fg-2); }
+
+    /* CTA Band */
+    .cta-band{ background: radial-gradient(1200px 600px at 10% -20%, rgba(0,229,255,0.25), transparent 60%), radial-gradient(1200px 600px at 90% 120%, rgba(255,60,243,0.22), transparent 60%); border:1px solid var(--glass-brd); padding: var(--space-12); border-radius: var(--r-xl); text-align:center; }
+
+    /* Footer */
+    footer{ padding-bottom: var(--space-12); }
+    .foot-grid .col{ grid-column: span 3; }
+    .foot-grid a{ color: var(--fg-2); text-decoration:none; display:block; margin:.25rem 0; }
+    .foot-grid a:hover{ color: var(--fg-1); }
+
+    /* Command Palette */
+    .cmdk{ width: min(720px, 92vw); }
+    .cmdk input{ width:100%; background: rgba(255,255,255,0.05); border:1px solid var(--glass-brd); color:var(--fg-1); padding: .9rem 1rem; border-radius: 12px; }
+    .cmdk .list{ margin-top: var(--space-4); max-height: 320px; overflow:auto; }
+    .cmdk .item{ padding:.75rem 1rem; border-radius: 10px; }
+    .cmdk .item[aria-selected="true"]{ background: rgba(255,255,255,0.06); }
+
+    /* Tooltip */
+    .tip{ position:relative; }
+    .tip:hover .tiptext, .tip:focus-within .tiptext{ opacity:1; transform: translateY(0); }
+    .tiptext{ opacity:0; transform: translateY(4px); transition: all var(--dur-2) var(--e-out); position:absolute; bottom:calc(100% + 8px); left:50%; transform-origin: bottom; translate: -50% 0; padding:.4rem .6rem; font-size: var(--step--2); background: rgba(0,0,0,0.85); border:1px solid rgba(255,255,255,0.12); border-radius: 8px; white-space:nowrap; z-index:var(--z-tooltip); }
+
+    /* Floating Scroll-To-Top with Progress Ring */
+    .to-top{ position:fixed; right: 18px; bottom: 18px; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background: rgba(255,255,255,0.04); border:1px solid var(--glass-brd); backdrop-filter: blur(8px); cursor:pointer; opacity:.0; pointer-events:none; transition: opacity var(--dur-2) var(--e-out), transform var(--dur-2) var(--e-out); }
+    .to-top.visible{ opacity:1; pointer-events:auto; }
+    .to-top:hover{ transform: translateY(-2px); }
+
+    /* Reveal animation utility */
+    .reveal{ opacity:0; transform: translateY(8px); transition: opacity var(--dur-3) var(--e-out), transform var(--dur-3) var(--e-out); }
+    .reveal.visible{ opacity:1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-left{ grid-column: 1 / span 12; }
+      .hero-right{ grid-column: 1 / span 12; min-height: 300px; margin-top: var(--space-8); }
+      .cap-grid .card, .testi-grid .card, .pricing-grid .card { grid-column: span 6; }
+      .timeline .step{ grid-column: span 6; }
+      .case-card{ flex-basis: 88%; max-width: 88%; }
+      .foot-grid .col{ grid-column: span 6; }
+    }
+    @media (max-width: 640px){
+      .cap-grid .card, .testi-grid .card, .pricing-grid .card { grid-column: span 12; }
+      .timeline .step{ grid-column: span 12; }
+      .foot-grid .col{ grid-column: span 12; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Background Canvas (particles / starfield / node network) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="logo" aria-label="Vertical Systems logo">
+        <!-- Inline SVG logo mark -->
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--cyan)"/><stop offset="1" stop-color="var(--magenta)"/></linearGradient></defs><rect x="0" y="0" width="28" height="28" rx="6" fill="#0b0d10"/><path d="M4 20 L12 8 L16 14 L24 8" fill="none" stroke="url(#lg)" stroke-width="2.6"/></svg>
+        <span id="brandName">Vertical Systems</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#cases">Outcomes</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn tip" id="themeToggle" aria-label="Toggle theme (dark/darker)">
+          <span class="glow" aria-hidden="true"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9 0 4.2 2.86 7.73 6.75 8.71-.55-.82-.87-1.8-.87-2.86 0-2.84 2.3-5.14 5.14-5.14 1.06 0 2.04.32 2.86.87C19.73 8.86 16.2 6 12 6V3z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="tiptext">Dark ⇄ Darker</span>
+        </button>
+        <a href="#cta" class="btn primary">Book a Strategy Call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container grid hero-grid">
+      <div class="hero-left reveal">
+        <span class="eyebrow">Full‑stack AI systems for real‑world outcomes</span>
+        <h1 class="accent-text" id="heroHeadline">Engineer intelligence. Ship outcomes.</h1>
+        <p class="lede">We design and deploy production‑grade AI systems — voice, chat, and workflow automation — tightly integrated with your stack to create measurable business impact from day one.</p>
+        <div class="hero-ctas" style="display:flex; gap: .8rem; flex-wrap:wrap;">
+          <a href="#cta" class="btn primary magnet" data-magnet>Book a Strategy Call</a>
+          <a href="#cases" class="btn magnet" data-magnet>See Case Studies</a>
+        </div>
+        <div class="trustbar">
+          <div class="trust-logos">
+            <span class="chip">
+              <!-- placeholder logo chip -->
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--fg-2)" opacity=".8"/></svg>
+              Trusted by engineering‑led teams
+            </span>
+            <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="var(--fg-2)" opacity=".8"/></svg> SOC‑2 Mindset</span>
+            <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke="var(--fg-2)"/></svg> Fast time‑to‑value</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right reveal" aria-hidden="true">
+        <canvas id="heroCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="container">
+      <h2 class="section-title reveal">Capabilities</h2>
+      <div class="grid cap-grid">
+        <!-- Six interactive service cards -->
+        <!-- Template is repeated with different content -->
+        <article class="card neon-edge reveal" tabindex="0" data-service>
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z" fill="none" stroke="var(--cyan)"/></svg>
+          <h3 class="cap-title">AI Systems</h3>
+          <p class="cap-desc">Architected intelligence integrated into your product and ops.</p>
+          <div class="cap-actions">
+            <button class="btn tip" data-accordion-toggle>
+              <span class="glow"></span>
+              See details
+              <span class="tiptext">Expand for specifics</span>
+            </button>
+          </div>
+          <div class="cap-accordion" data-accordion>
+            <ul>
+              <li>Custom model orchestration & evaluation harness</li>
+              <li>Retrieval pipelines; vector + hybrid search</li>
+              <li>Observability & guardrails baked‑in</li>
+            </ul>
+            <svg width="100%" height="60" viewBox="0 0 300 60" aria-hidden="true">
+              <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--cyan)"/><stop offset="1" stop-color="var(--magenta)"/></linearGradient></defs>
+              <path d="M10 40 C 60 10, 120 10, 170 40 S 280 70, 290 30" fill="none" stroke="url(#ga)" stroke-width="2" opacity=".8"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card neon-edge reveal" tabindex="0" data-service>
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="var(--cyan)"/></svg>
+          <h3 class="cap-title">Full‑stack AI Applications</h3>
+          <p class="cap-desc">End‑to‑end apps with AI at the core. Ship production.</p>
+          <div class="cap-actions"><button class="btn" data-accordion-toggle><span class="glow"></span>See details</button></div>
+          <div class="cap-accordion" data-accordion>
+            <ul>
+              <li>APIs, dashboards, data pipelines</li>
+              <li>Auth, roles, billing, and telemetry</li>
+              <li>Cloud‑native deploys & CI/CD</li>
+            </ul>
+            <svg width="100%" height="60" viewBox="0 0 300 60" aria-hidden="true"><path d="M8 30h60l20-14 24 28 30-18 50 24 60-30" fill="none" stroke="var(--magenta)" opacity=".8"/></svg>
+          </div>
+        </article>
+
+        <article class="card neon-edge reveal" tabindex="0" data-service>
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zm-2 6h4m-4 4h6" fill="none" stroke="var(--cyan)"/></svg>
+          <h3 class="cap-title">AI Voice Assistants</h3>
+          <p class="cap-desc">Natural, real‑time voice that resolves tasks, not tickets.</p>
+          <div class="cap-actions"><button class="btn" data-accordion-toggle><span class="glow"></span>See details</button></div>
+          <div class="cap-accordion" data-accordion>
+            <ul>
+              <li>Low‑latency streaming; barge‑in handling</li>
+              <li>Telephony & agent handoff</li>
+              <li>Compliance logging & analytics</li>
+            </ul>
+            <svg width="100%" height="60" viewBox="0 0 300 60" aria-hidden="true"><path d="M10 30 q30-20 60 0t60 0t60 0t60 0" fill="none" stroke="var(--cyan)" opacity=".8"/></svg>
+          </div>
+        </article>
+
+        <article class="card neon-edge reveal" tabindex="0" data-service>
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8l8-8 8 8v8H4z" fill="none" stroke="var(--cyan)"/></svg>
+          <h3 class="cap-title">AI Chatbots</h3>
+          <p class="cap-desc">Context‑aware assistants that understand and act.</p>
+          <div class="cap-actions"><button class="btn" data-accordion-toggle><span class="glow"></span>See details</button></div>
+          <div class="cap-accordion" data-accordion>
+            <ul>
+              <li>Multi‑turn reasoning with memory</li>
+              <li>Tools/functions for real actions</li>
+              <li>Safety, evals, and analytics</li>
+            </ul>
+            <svg width="100%" height="60" viewBox="0 0 300 60" aria-hidden="true"><path d="M10 50 l40-30 40 20 40-20 40 20 40-20 40 20" fill="none" stroke="var(--magenta)" opacity=".8"/></svg>
+          </div>
+        </article>
+
+        <article class="card neon-edge reveal" tabindex="0" data-service>
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="var(--cyan)"/></svg>
+          <h3 class="cap-title">Workflow Automations</h3>
+          <p class="cap-desc">From trigger to outcome — orchestrated and observable.</p>
+          <div class="cap-actions"><button class="btn" data-accordion-toggle><span class="glow"></span>See details</button></div>
+          <div class="cap-accordion" data-accordion>
+            <ul>
+              <li>Event buses, queues, and retries</li>
+              <li>Human‑in‑the‑loop checkpoints</li>
+              <li>Dashboards and alerts</li>
+            </ul>
+            <svg width="100%" height="60" viewBox="0 0 300 60" aria-hidden="true"><path d="M10 40 c30-30 60 0 90-20s60 20 90 0 60 20 90-10" fill="none" stroke="var(--cyan)" opacity=".8"/></svg>
+          </div>
+        </article>
+
+        <article class="card neon-edge reveal" tabindex="0" data-service>
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l6-12 6 12H6z" fill="none" stroke="var(--cyan)"/></svg>
+          <h3 class="cap-title">AI Consulting & Training</h3>
+          <p class="cap-desc">Clarity, roadmap, and upskilling that compound value.</p>
+          <div class="cap-actions"><button class="btn" data-accordion-toggle><span class="glow"></span>See details</button></div>
+          <div class="cap-accordion" data-accordion>
+            <ul>
+              <li>Executive strategy workshops</li>
+              <li>Hands‑on enablement for teams</li>
+              <li>Security & governance playbooks</li>
+            </ul>
+            <svg width="100%" height="60" viewBox="0 0 300 60" aria-hidden="true"><path d="M10 45 l50-30 50 30 50-20 50 20 50-25" fill="none" stroke="var(--magenta)" opacity=".8"/></svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOMES / CASE STUDIES -->
+  <section id="cases">
+    <div class="container">
+      <h2 class="section-title reveal">Outcomes</h2>
+      <div class="carousel card reveal" aria-roledescription="carousel">
+        <div class="carousel-track" id="caseTrack">
+          <!-- Case study cards -->
+          <article class="case-card card">
+            <h3>Tier‑1 Support, Automated</h3>
+            <ul>
+              <li>Problem: 50k monthly tickets; long wait times</li>
+              <li>Solution: Voice + Chat AI front line with agent handoff</li>
+              <li>Metric: <span class="kpi">↓ 65% handle time</span></li>
+            </ul>
+          </article>
+          <article class="case-card card">
+            <h3>Revenue Ops Intelligence</h3>
+            <ul>
+              <li>Problem: Lagging insights across tools</li>
+              <li>Solution: Unified AI layer over CRM, billing, product</li>
+              <li>Metric: <span class="kpi">↑ 22% pipeline velocity</span></li>
+            </ul>
+          </article>
+          <article class="case-card card">
+            <h3>Healthcare Intake</h3>
+            <ul>
+              <li>Problem: Manual intake + compliance risk</li>
+              <li>Solution: Guided voice assistant with audit trail</li>
+              <li>Metric: <span class="kpi">↓ 40% cycle time</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="nav">
+          <button class="btn btn-nav btn-prev magnet" aria-label="Previous case" data-carousel-prev><span class="glow"></span>◀</button>
+          <button class="btn btn-nav btn-next magnet" aria-label="Next case" data-carousel-next><span class="glow"></span>▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <h2 class="section-title reveal">Process</h2>
+      <div class="grid timeline reveal" role="list">
+        <!-- 5 steps -->
+        <div class="step" role="listitem" tabindex="0" aria-expanded="false">
+          <div class="dot" aria-hidden="true"></div>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--cyan)"/></svg>
+          <h3>Discovery</h3>
+          <p class="muted">Understand constraints & outcomes.</p>
+          <p class="detail">We align on goals, risks, and KPIs. Technical discovery across data, tooling, and process maps to ground reality.</p>
+        </div>
+        <div class="step" role="listitem" tabindex="0" aria-expanded="false">
+          <div class="dot"></div>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden><path d="M4 18l8-12 8 12H4z" fill="none" stroke="var(--cyan)"/></svg>
+          <h3>Design</h3>
+          <p class="muted">Blueprints, guardrails, evals.</p>
+          <p class="detail">We design flows, models, and guardrails with an evaluation plan to measure fidelity and cost.</p>
+        </div>
+        <div class="step" role="listitem" tabindex="0" aria-expanded="false">
+          <div class="dot"></div>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden><path d="M5 12h14M12 5v14" stroke="var(--cyan)"/></svg>
+          <h3>Build</h3>
+          <p class="muted">Integrations & instrumentation.</p>
+          <p class="detail">Full‑stack implementation with observability, tracing, and human‑in‑the‑loop checkpoints.</p>
+        </div>
+        <div class="step" role="listitem" tabindex="0" aria-expanded="false">
+          <div class="dot"></div>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden><path d="M4 12h16" stroke="var(--cyan)"/></svg>
+          <h3>Deploy</h3>
+          <p class="muted">Hardening and rollout.</p>
+          <p class="detail">Security reviews, load/perf tests, and phased rollouts minimize risk and maximize trust.</p>
+        </div>
+        <div class="step" role="listitem" tabindex="0" aria-expanded="false">
+          <div class="dot"></div>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden><path d="M12 4a8 8 0 100 16 8 8 0 000-16z" fill="none" stroke="var(--cyan)"/></svg>
+          <h3>Iterate</h3>
+          <p class="muted">Operate like a product.</p>
+          <p class="detail">Continuous evaluation and improvement driven by real‑world feedback and telemetry.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI Estimator Trigger -->
+  <section class="container" style="padding-bottom:0;">
+    <button class="btn primary magnet" data-magnet id="openRoi">Estimate ROI</button>
+  </section>
+
+  <!-- ROI Modal -->
+  <div class="modal-backdrop" id="roiModal" role="dialog" aria-modal="true" aria-labelledby="roiTitle" aria-hidden="true">
+    <div class="modal card">
+      <div class="modal-header">
+        <h3 id="roiTitle">Mini ROI Estimator</h3>
+        <button class="btn" id="closeRoi" aria-label="Close ROI Estimator"><span class="glow"></span>✕</button>
+      </div>
+      <div class="inputs">
+        <div>
+          <label for="vol">Monthly volume</label>
+          <input id="vol" type="number" min="0" placeholder="e.g., 5000" />
+        </div>
+        <div>
+          <label for="aht">Avg handle time (minutes)</label>
+          <input id="aht" type="number" min="0" step="0.1" placeholder="e.g., 6" />
+        </div>
+        <div>
+          <label for="rate">Hourly cost ($)</label>
+          <input id="rate" type="number" min="0" step="0.01" placeholder="e.g., 20" />
+        </div>
+      </div>
+      <div class="result" id="roiResult" aria-live="polite"></div>
+      <div style="margin-top: var(--space-6); display:flex; gap:.6rem; justify-content:flex-end;">
+        <button class="btn" id="calcRoi"><span class="glow"></span>Calculate</button>
+        <button class="btn primary" id="closeRoi2"><span class="glow"></span>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title reveal">Testimonials</h2>
+      <div class="grid testi-grid">
+        <article class="card reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>“They shipped a voice assistant that deflected 70% of calls in week one. Crisp engineering and honest timelines.”</p>
+          <div class="muted">Head of Support, SaaS (US)</div>
+          <svg class="sig" viewBox="0 0 200 40" aria-hidden><path d="M5 30 c20-20 40-10 60-20 20-10 40 10 60 0 20-10 40-10 70-20" fill="none" stroke="var(--magenta)"/></svg>
+        </article>
+        <article class="card reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Finally a team that talks metrics first. We saw measurable lift, fast, without drama.”</p>
+          <div class="muted">VP Ops, Fintech (EU)</div>
+          <svg class="sig" viewBox="0 0 200 40" aria-hidden><path d="M5 30 c15-15 35-5 55-15 20-10 45 10 65 0 20-10 40-10 70-20" fill="none" stroke="var(--cyan)"/></svg>
+        </article>
+        <article class="card reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Security posture was top‑tier. They integrated with our stack like they’d built it.”</p>
+          <div class="muted">Director IT, Healthcare (IN)</div>
+          <svg class="sig" viewBox="0 0 200 40" aria-hidden><path d="M5 30 c10-10 30 0 50-10 20-10 50 10 70 0 20-10 40-10 70-20" fill="none" stroke="var(--magenta)"/></svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / ENGAGEMENT -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title reveal">Engagement Models</h2>
+      <div style="display:flex; gap:.6rem; align-items:center; margin-bottom: var(--space-6);">
+        <span class="muted">View:</span>
+        <button class="btn" data-price-view="starter">Starter</button>
+        <button class="btn" data-price-view="growth">Growth</button>
+        <button class="btn" data-price-view="enterprise">Enterprise</button>
+      </div>
+      <div class="grid pricing-grid">
+        <article class="card reveal" data-plan="starter">
+          <h3>Starter</h3>
+          <div class="price">$8k–$15k</div>
+          <ul>
+            <li>Focused AI pilot</li>
+            <li>One workflow / assistant</li>
+            <li>Metrics & guardrails</li>
+          </ul>
+          <details>
+            <summary>What's included</summary>
+            <ul>
+              <li>Discovery workshop</li>
+              <li>Design doc + eval plan</li>
+              <li>Deployment & handoff</li>
+            </ul>
+          </details>
+        </article>
+        <article class="card reveal" data-plan="growth">
+          <h3>Growth</h3>
+          <div class="price">$20k–$45k</div>
+          <ul>
+            <li>Multi‑workflow automation</li>
+            <li>Chat + Voice with handoff</li>
+            <li>Dashboards & analytics</li>
+          </ul>
+          <details>
+            <summary>What's included</summary>
+            <ul>
+              <li>Integration with core tools</li>
+              <li>Observability & alerting</li>
+              <li>Security review</li>
+            </ul>
+          </details>
+        </article>
+        <article class="card reveal" data-plan="enterprise">
+          <h3>Enterprise</h3>
+          <div class="price">$60k+</div>
+          <ul>
+            <li>End‑to‑end program</li>
+            <li>LLM ops & governance</li>
+            <li>Change management</li>
+          </ul>
+          <details>
+            <summary>What's included</summary>
+            <ul>
+              <li>SOC‑2 minded architecture</li>
+              <li>Custom tooling & evals</li>
+              <li>Training & enablement</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+
+      <!-- FAQ -->
+      <div id="faq" class="card reveal" style="margin-top: var(--space-10); padding: var(--space-8);">
+        <h3>FAQ</h3>
+        <details open>
+          <summary>Why us?</summary>
+          <ul>
+            <li><strong>Time‑to‑value:</strong> ship fast with ruthless pragmatism.</li>
+            <li><strong>Security posture:</strong> privacy‑first and compliant by design.</li>
+            <li><strong>Measurable outcomes:</strong> KPIs and evals in the loop.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>How long does a project take?</summary>
+          <p>Starter pilots: 2–4 weeks. Growth: 4–8 weeks. Enterprise: roadmap‑driven.</p>
+        </details>
+        <details>
+          <summary>Which stacks do you support?</summary>
+          <p>Cloud‑native (major providers), modern web backends, and common CRMs/telephony.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section id="cta" class="container" style="padding-top:0;">
+    <div class="cta-band reveal">
+      <h2 class="section-title">Build your advantage. Start now.</h2>
+      <p class="muted">Book a call and get a practical blueprint for measurable impact.</p>
+      <div style="display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top: var(--space-6);">
+        <a href="#home" class="btn primary magnet" data-magnet>Book a Strategy Call</a>
+        <a href="#cases" class="btn magnet" data-magnet>Download One‑Pager</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container grid foot-grid">
+      <div class="col">
+        <h4>Company</h4>
+        <a href="#home">About</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="col">
+        <h4>Services</h4>
+        <a href="#capabilities">AI Systems</a>
+        <a href="#capabilities">Voice Assistants</a>
+        <a href="#capabilities">Workflow Automations</a>
+      </div>
+      <div class="col">
+        <h4>Resources</h4>
+        <a href="#cases">Case Studies</a>
+        <a href="#faq">FAQ</a>
+        <a href="#">One‑Pager</a>
+      </div>
+      <div class="col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top: var(--space-8); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:.6rem; color: var(--fg-2);">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 12h16M12 4v16" stroke="var(--fg-2)"/></svg>
+        <span id="footBrand">© <span id="year"></span> Vertical Systems</span>
+      </div>
+      <div style="display:flex; gap:.4rem;">
+        <a class="btn tip" href="#" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 6h16v12H4z M4 6l8 7 8-7" fill="none" stroke="currentColor"/></svg><span class="tiptext">hello@vertical.systems</span></a>
+        <a class="btn tip" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 8h4v12H4z M6 6a2 2 0 110-4 2 2 0 010 4zm6 5c2 0 3 .67 3 2.67V20h4v-5.33C19 11 17 10 15 10s-3 .67-3 2.67V20h4v-5.33" fill="none" stroke="currentColor"/></svg><span class="tiptext">LinkedIn</span></a>
+        <a class="btn tip" href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 4l16 16M20 4L4 20" stroke="currentColor"/></svg><span class="tiptext">X / Twitter</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdkModal" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle" aria-hidden="true">
+    <div class="modal card cmdk">
+      <div class="modal-header">
+        <h3 id="cmdkTitle">Quick Jump</h3>
+        <button class="btn" id="closeCmdk" aria-label="Close Command Palette"><span class="glow"></span>✕</button>
+      </div>
+      <input type="text" id="cmdkInput" placeholder="Type to filter (e.g., pricing, process, cases)" aria-label="Filter sections" />
+      <div class="list" id="cmdkList" role="listbox" aria-activedescendant=""></div>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-To-Top Button with Progress Ring -->
+  <button class="to-top" id="toTop" aria-label="Scroll to top">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden>
+      <circle cx="21" cy="21" r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3" />
+      <circle id="ring" cx="21" cy="21" r="18" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113" />
+      <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--cyan)"/><stop offset="1" stop-color="var(--magenta)"/></linearGradient></defs>
+      <path d="M21 12l-6 7h12l-6-7z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <!-- Cursor Glow -->
+  <div id="cursorGlow" style="position:fixed; inset:auto; width:220px; height:220px; border-radius:50%; pointer-events:none; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(0,229,255,0.25), rgba(255,60,243,0.18), transparent 70%); filter: blur(20px); opacity:.0; z-index: var(--z-cursor);"></div>
+
+  <!-- JSON-LD (Organization + FAQ) -->
+  <script type="application/ld+json" id="jsonLdOrg"></script>
+  <script type="application/ld+json" id="jsonLdFaq"></script>
+
+  <script>
+  // =============================================================
+  // CONFIGURABLE CONSTANTS (Brand, Colors, Durations, Breakpoints)
+  // =============================================================
+  const AGENCY_NAME = 'Vertical Systems'; // ← Change agency name here
+  const TAGLINE = 'Full‑stack AI systems for real‑world outcomes';
+  const COLORS = {
+    cyan: getComputedStyle(document.documentElement).getPropertyValue('--cyan') || '#00e5ff',
+    magenta: getComputedStyle(document.documentElement).getPropertyValue('--magenta') || '#ff3cf3'
+  };
+  const DUR = { fast: 160, med: 280, slow: 520 };
+  const BP = { md: 640, lg: 1024 };
+
+  // =============================================================
+  // UTILITIES
+  // =============================================================
+  const $ = (sel, el=document) => el.querySelector(sel);
+  const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  // =============================================================
+  // INIT: Brand Name, Year, Title, JSON-LD
+  // =============================================================
+  (function initBrand(){
+    document.title = `${AGENCY_NAME} — Full‑stack AI Systems for Real‑World Outcomes`;
+    $('#brandName').textContent = AGENCY_NAME;
+    $('#footBrand').firstChild?.nodeType===3; // noop, ensure span exists
+    $('#year').textContent = new Date().getFullYear();
+
+    const org = {
+      '@context': 'https://schema.org', '@type': 'Organization', name: AGENCY_NAME,
+      url: location.href.split('#')[0], logo: '', sameAs: []
+    };
+    $('#jsonLdOrg').textContent = JSON.stringify(org);
+
+    const faq = {
+      '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+        { '@type': 'Question', name: 'Why us?', acceptedAnswer: { '@type': 'Answer', text: 'Time‑to‑value, security posture, and measurable outcomes.' } },
+        { '@type': 'Question', name: 'How long does a project take?', acceptedAnswer: { '@type': 'Answer', text: 'Starter: 2–4 weeks; Growth: 4–8 weeks; Enterprise: roadmap‑driven.' } },
+        { '@type': 'Question', name: 'Which stacks do you support?', acceptedAnswer: { '@type': 'Answer', text: 'Cloud‑native (major providers), modern web backends, CRMs and telephony.' } }
+      ] };
+    $('#jsonLdFaq').textContent = JSON.stringify(faq);
+  })();
+
+  // =============================================================
+  // CANVAS BACKGROUND: Particle Node Network (lightweight, throttled)
+  // =============================================================
+  function initCanvasBg(){
+    const canvas = $('#bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let dpr = Math.max(1, window.devicePixelRatio || 1);
+    let w, h, particles, paused=false;
+
+    function resize(){
+      w = canvas.width = Math.floor(innerWidth * dpr);
+      h = canvas.height = Math.floor(innerHeight * dpr);
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      spawn();
+    }
+    function spawn(){
+      const count = Math.floor((innerWidth * innerHeight) / 23000);
+      particles = new Array(count).fill().map(()=>({
+        x: Math.random()*w, y: Math.random()*h,
+        vx: (Math.random()-.5)*0.12*dpr, vy: (Math.random()-.5)*0.12*dpr
+      }));
+    }
+    let last=0;
+    function tick(ts){
+      if(paused) return;
+      if(ts - last < 1000/30) { requestAnimationFrame(tick); return; } // ~30 FPS cap
+      last = ts;
+      ctx.clearRect(0,0,w,h);
+      ctx.globalAlpha = 0.8;
+      const linkDist = 90 * dpr;
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fillRect(p.x, p.y, 1.2*dpr, 1.2*dpr);
+        for(let j=i+1;j<particles.length;j++){
+          const q = particles[j];
+          const dx=p.x-q.x, dy=p.y-q.y; const d=Math.hypot(dx,dy);
+          if(d<linkDist){
+            ctx.strokeStyle = `rgba(0, 229, 255, ${0.12*(1-d/linkDist)})`;
+            ctx.lineWidth = 0.8*dpr;
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    resize(); requestAnimationFrame(tick);
+    window.addEventListener('resize', resize);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function onMotion(){ paused = mq.matches; if(!paused) requestAnimationFrame(tick); }
+    mq.addEventListener('change', onMotion); onMotion();
+  }
+
+  // =============================================================
+  // HERO NODE MAP (Canvas): pulsing nodes and lines (parallax)
+  // =============================================================
+  function initHeroCanvas(){
+    const canvas = $('#heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let dpr = Math.max(1, devicePixelRatio||1), w, h, nodes=[]; let paused=false;
+    function resize(){
+      const rect = canvas.getBoundingClientRect();
+      w = canvas.width = Math.floor(rect.width*dpr);
+      h = canvas.height = Math.floor(rect.height*dpr);
+      canvas.style.width = rect.width+'px';
+      canvas.style.height = rect.height+'px';
+      nodes = Array.from({length: 38}, ()=>({
+        x: Math.random()*w, y: Math.random()*h,
+        r: (Math.random()*1.2+0.6)*dpr, p: Math.random()*Math.PI*2
+      }));
+    }
+    let mx=0, my=0;
+    function onMove(e){ const r=canvas.getBoundingClientRect(); mx=(e.clientX-r.left)*dpr; my=(e.clientY-r.top)*dpr; }
+    canvas.addEventListener('pointermove', onMove);
+    let last=0;
+    function tick(ts){
+      if(paused){ return; }
+      if(ts-last < 1000/30){ requestAnimationFrame(tick); return; }
+      last=ts; ctx.clearRect(0,0,w,h);
+      for(const a of nodes){
+        a.p+=0.02; const ox = Math.cos(a.p)*2*dpr, oy = Math.sin(a.p)*2*dpr;
+        // Lines to near nodes
+        for(const b of nodes){
+          const dx=a.x-b.x, dy=a.y-b.y; const d=Math.hypot(dx,dy);
+          if(d<120*dpr){ ctx.strokeStyle=`rgba(0,229,255,${0.12*(1-d/(120*dpr))})`; ctx.beginPath(); ctx.moveTo(a.x+ox, a.y+oy); ctx.lineTo(b.x-ox, b.y-oy); ctx.stroke(); }
+        }
+        ctx.fillStyle='rgba(255,255,255,0.85)';
+        ctx.beginPath(); ctx.arc(a.x+ox, a.y+oy, a.r, 0, Math.PI*2); ctx.fill();
+      }
+      // Parallax glow
+      const gx = (mx/w - 0.5) * 40*dpr, gy = (my/h - 0.5) * 40*dpr;
+      const grad = ctx.createRadialGradient(w/2+gx, h/2+gy, 10*dpr, w/2+gx, h/2+gy, Math.max(w,h)/2);
+      grad.addColorStop(0, 'rgba(0,229,255,0.10)'); grad.addColorStop(1, 'rgba(255,60,243,0.05)');
+      ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
+      requestAnimationFrame(tick);
+    }
+    resize(); requestAnimationFrame(tick);
+    window.addEventListener('resize', resize);
+    const mq = matchMedia('(prefers-reduced-motion: reduce)');
+    function onMotion(){ paused = mq.matches; if(!paused) requestAnimationFrame(tick); }
+    mq.addEventListener('change', onMotion); onMotion();
+  }
+
+  // =============================================================
+  // INTERSECTION OBSERVER: reveal sections on scroll
+  // =============================================================
+  function initReveal(){
+    const obs = new IntersectionObserver((entries)=>{
+      for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } }
+    }, { threshold: 0.15 });
+    $$('.reveal').forEach(el=> obs.observe(el));
+  }
+
+  // =============================================================
+  // MAGNETIC BUTTONS (mouse proximity)
+  // =============================================================
+  function initMagnet(){
+    $$("[data-magnet]").forEach(btn=>{
+      btn.addEventListener('pointermove', (e)=>{
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2; const y = e.clientY - r.top - r.height/2;
+        btn.style.transform = `translate(${x*0.08}px, ${y*0.12}px)`;
+        btn.style.boxShadow = `0 12px 30px rgba(0,0,0,0.35)`;
+        const glow = btn.querySelector('.glow'); if(glow){ glow.style.setProperty('--mx', (e.clientX-r.left)+'px'); glow.style.setProperty('--my', (e.clientY-r.top)+'px'); }
+      });
+      btn.addEventListener('pointerleave', ()=>{ btn.style.transform = ''; btn.style.boxShadow=''; });
+    });
+  }
+
+  // =============================================================
+  // CURSOR GLOW
+  // =============================================================
+  function initCursorGlow(){
+    const glow = $('#cursorGlow');
+    function move(e){ glow.style.left = (e.clientX-110)+'px'; glow.style.top = (e.clientY-110)+'px'; glow.style.opacity = .6; }
+    window.addEventListener('pointermove', move, { passive:true });
+    window.addEventListener('pointerleave', ()=> glow.style.opacity = 0);
+  }
+
+  // =============================================================
+  // CAROUSEL (vanilla)
+  // =============================================================
+  function initCarousel(){
+    const track = $('#caseTrack');
+    const cards = $$('.case-card', track);
+    let idx = 0;
+    function update(){
+      const w = track.getBoundingClientRect().width;
+      const cardW = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap||'0');
+      const offset = -idx * cardW; track.style.transform = `translateX(${offset}px)`;
+    }
+    $('[data-carousel-prev]').addEventListener('click', ()=>{ idx = (idx - 1 + cards.length) % cards.length; update(); });
+    $('[data-carousel-next]').addEventListener('click', ()=>{ idx = (idx + 1) % cards.length; update(); });
+    let startX=0, curX=0, dragging=false;
+    track.addEventListener('pointerdown', (e)=>{ dragging=true; startX=curX=e.clientX; track.style.transition='none'; });
+    window.addEventListener('pointermove', (e)=>{ if(!dragging) return; const dx=e.clientX-startX; track.style.transform = `translateX(${-idx*cards[0].offsetWidth + dx}px)`; });
+    window.addEventListener('pointerup', (e)=>{ if(!dragging) return; dragging=false; track.style.transition=''; const dx=e.clientX-startX; if(Math.abs(dx)>50){ idx = dx>0 ? Math.max(0, idx-1) : Math.min(cards.length-1, idx+1); } update(); });
+    new ResizeObserver(update).observe(track);
+  }
+
+  // =============================================================
+  // ACCORDIONS for Capabilities
+  // =============================================================
+  function initAccordions(){
+    $$('[data-accordion-toggle]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const card = btn.closest('[data-service]');
+        const acc = card.querySelector('[data-accordion]');
+        acc.classList.toggle('active');
+      });
+    });
+  }
+
+  // =============================================================
+  // PROCESS STEP TOGGLES
+  // =============================================================
+  function initProcess(){
+    $$('#process .step').forEach(step=>{
+      step.addEventListener('click', ()=>{
+        const v = step.getAttribute('aria-expanded') === 'true';
+        step.setAttribute('aria-expanded', String(!v));
+      });
+      step.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); step.click(); } });
+    });
+  }
+
+  // =============================================================
+  // ROI MODAL (Accessible: focus trap, Esc)
+  // =============================================================
+  function openModal(el){ el.style.display='flex'; el.setAttribute('aria-hidden','false'); trapFocus(el); }
+  function closeModal(el){ el.style.display='none'; el.setAttribute('aria-hidden','true'); releaseFocus(); }
+
+  let lastFocus=null; let focusTrapHandler=null;
+  function trapFocus(scope){
+    lastFocus = document.activeElement; const f = scope.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const first = f[0], last = f[f.length-1];
+    function loop(e){ if(e.key!=='Tab') return; if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); } else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } }
+    focusTrapHandler = loop; scope.addEventListener('keydown', loop);
+    first?.focus();
+  }
+  function releaseFocus(){ if(lastFocus){ lastFocus.focus(); lastFocus=null; } if(focusTrapHandler){ document.removeEventListener('keydown', focusTrapHandler, true); focusTrapHandler=null; } }
+
+  function initRoi(){
+    const modal = $('#roiModal');
+    const open = $('#openRoi'); const closeBtn = $('#closeRoi'); const close2 = $('#closeRoi2');
+    open.addEventListener('click', ()=> openModal(modal));
+    closeBtn.addEventListener('click', ()=> closeModal(modal));
+    close2.addEventListener('click', ()=> closeModal(modal));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(modal); });
+    window.addEventListener('keydown', (e)=>{ if(modal.getAttribute('aria-hidden')==='false' && e.key==='Escape') closeModal(modal); });
+
+    $('#calcRoi').addEventListener('click', estimateROI);
+  }
+
+  function estimateROI(){
+    const vol = parseFloat($('#vol').value||'0');
+    const aht = parseFloat($('#aht').value||'0');
+    const rate = parseFloat($('#rate').value||'0');
+    const baselineMonthlyHours = (vol * aht) / 60; // hours
+    const baselineCost = baselineMonthlyHours * rate; // $
+    const expectedReduction = 0.5; // 50% default savings
+    const savings = baselineCost * expectedReduction;
+    animateCounter($('#roiResult'), savings, { prefix: 'Est. monthly savings: $', decimals: 0 });
+  }
+
+  function animateCounter(el, value, {duration=900, decimals=0, prefix='', suffix=''}={}){
+    const start = performance.now();
+    function frame(now){
+      const t = clamp((now - start)/duration, 0, 1);
+      const eased = t<.5 ? 2*t*t : -1+(4-2*t)*t; // easeInOutQuad
+      const v = (value*eased).toFixed(decimals);
+      el.textContent = `${prefix}${Number(v).toLocaleString()}${suffix}`;
+      if(t<1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // =============================================================
+  // PRICING VIEW TOGGLE (emphasize selected)
+  // =============================================================
+  function initPricing(){
+    const buttons = $$('[data-price-view]');
+    const plans = $$('#pricing [data-plan]');
+    function set(v){ plans.forEach(p=> p.style.outline = p.dataset.plan===v ? '2px solid rgba(0,229,255,0.4)' : '1px solid var(--glass-brd)'); }
+    buttons.forEach(b=> b.addEventListener('click', ()=> set(b.dataset.priceView)) );
+    set('growth');
+  }
+
+  // =============================================================
+  // THEME TOGGLE (dark <-> darker)
+  // =============================================================
+  function initThemeToggle(){
+    const btn = $('#themeToggle');
+    btn.addEventListener('click', ()=>{
+      const cur = document.body.getAttribute('data-theme');
+      const next = cur==='dark' ? 'darker' : 'dark';
+      document.body.setAttribute('data-theme', next);
+    });
+  }
+
+  // =============================================================
+  // SCROLL PROGRESS + To-Top + Ring
+  // =============================================================
+  function initScrollUI(){
+    const bar = $('#scrollProgress');
+    const toTop = $('#toTop');
+    const ring = $('#ring');
+    function onScroll(){
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = clamp(scrollY / max, 0, 1);
+      bar.style.width = (p*100)+'%';
+      const total = 2*Math.PI*18; // circumference
+      ring.style.strokeDasharray = String(total);
+      ring.style.strokeDashoffset = String(total*(1-p));
+      if(scrollY>300) toTop.classList.add('visible'); else toTop.classList.remove('visible');
+    }
+    addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+    toTop.addEventListener('click', ()=> window.scrollTo({ top:0, behavior:'smooth' }));
+  }
+
+  // =============================================================
+  // COMMAND PALETTE (Ctrl/Cmd + K)
+  // =============================================================
+  function initCommandPalette(){
+    const modal = $('#cmdkModal');
+    const input = $('#cmdkInput');
+    const list = $('#cmdkList');
+    const sections = [
+      { id:'home', label:'Home / Hero' },
+      { id:'capabilities', label:'Capabilities' },
+      { id:'cases', label:'Outcomes (Case Studies)' },
+      { id:'process', label:'Process' },
+      { id:'testimonials', label:'Testimonials' },
+      { id:'pricing', label:'Pricing' },
+      { id:'faq', label:'FAQ' },
+      { id:'cta', label:'CTA' },
+    ];
+
+    function render(items){
+      list.innerHTML = '';
+      items.forEach((it, i)=>{
+        const li = document.createElement('div');
+        li.className='item'; li.id = 'cmdk-'+it.id; li.setAttribute('role','option');
+        li.setAttribute('aria-selected', String(i===0));
+        li.textContent = it.label;
+        li.addEventListener('click', ()=>{ location.hash = '#'+it.id; closeModal(modal); });
+        list.appendChild(li);
+      });
+      if(items[0]) list.setAttribute('aria-activedescendant', 'cmdk-'+items[0].id);
+    }
+
+    function open(){ openModal(modal); input.value=''; render(sections); input.focus(); }
+    function close(){ closeModal(modal); }
+
+    $('#closeCmdk').addEventListener('click', close);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) close(); });
+
+    window.addEventListener('keydown', (e)=>{
+      const k = e.key.toLowerCase();
+      if((e.ctrlKey || e.metaKey) && k==='k'){ e.preventDefault(); open(); }
+      if(modal.getAttribute('aria-hidden')==='false'){
+        if(k==='escape'){ close(); }
+        if(k==='arrowdown' || k==='arrowup'){
+          const items = $$('.item', list); if(!items.length) return;
+          let idx = items.findIndex(x=> x.getAttribute('aria-selected')==='true');
+          idx = k==='arrowdown' ? Math.min(items.length-1, idx+1) : Math.max(0, idx-1);
+          items.forEach((el,i)=> el.setAttribute('aria-selected', String(i===idx)) );
+          list.setAttribute('aria-activedescendant', items[idx].id);
+        }
+        if(k==='enter'){
+          const id = list.getAttribute('aria-activedescendant');
+          if(id){ const el = $('#'+id); el?.click(); }
+        }
+      }
+    });
+
+    input.addEventListener('input', ()=>{
+      const q = input.value.toLowerCase();
+      const filtered = sections.filter(s=> s.label.toLowerCase().includes(q));
+      render(filtered);
+    });
+  }
+
+  // =============================================================
+  // THEME MOTION RESPECT & LAZY INIT HEAVY ANIMS
+  // =============================================================
+  function lazyInit(){
+    const onIdle = window.requestIdleCallback || ((fn)=> setTimeout(fn, 300));
+    onIdle(()=> { initCanvasBg(); initHeroCanvas(); });
+  }
+
+  // =============================================================
+  // INIT
+  // =============================================================
+  function init(){
+    initReveal();
+    initMagnet();
+    initCursorGlow();
+    initCarousel();
+    initAccordions();
+    initProcess();
+    initRoi();
+    initPricing();
+    initThemeToggle();
+    initScrollUI();
+    initCommandPalette();
+    lazyInit();
+  }
+  document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+  <!-- =============================================================
+    CUSTOMIZATION GUIDE & TODOs (Developer Notes)
+    -------------------------------------------------------------
+    • Change brand: edit AGENCY_NAME and TAGLINE in the JS config.
+    • Colors: edit CSS variables --cyan and --magenta in :root.
+    • Type scale: tune --step-* clamp() values under Typography.
+    • Spacing: adjust --space-* tokens.
+    • Services: update the six capability cards' titles, bullets, and micro-diagram SVG paths.
+    • Case studies: add/remove <article class="case-card"> blocks inside #caseTrack.
+    • ROI math: tweak expectedReduction in estimateROI() for different savings assumptions.
+    • Background anim: tweak density in initCanvasBg() (spawn() count).
+    • Hero nodes: adjust node count and link distance in initHeroCanvas().
+
+    TODO (future hooks):
+    - Connect CTAs to form backend / calendaring system.
+    - Add CMS hooks for case studies and testimonials.
+    - Add analytics events for CTA clicks and ROI calculations.
+    - Persist theme preference to localStorage.
+  ============================================================= -->
+</body>
+</html>
